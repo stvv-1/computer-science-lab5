@@ -7,6 +7,7 @@ flowchart LR
     PLATFORM --> PRICE[Цены, акции и наличие]
     PLATFORM --> ORDER[Корзина и управление заказом]
     ORDER --> PAY[Платёжная обработка]
+    PAY --> PSP[Внешний платёжный сервис]
     ORDER --> FULFILL[Передача заказа на исполнение]
     FULFILL --> LOG[Склад, сортировка, доставка или продавец]
     LOG --> BUY
@@ -16,3 +17,7 @@ flowchart LR
     ORDER --> DATA
     CAB --> ANALYTICS[Отчёты и инструменты продвижения]
     ANALYTICS --> DATA
+    PLATFORM --> INTEG[Интеграции с продавцами и службами доставки]
+    INTEG --> LOG
+    INFRA[Инфраструктура платформы: вычисления, хранение, мониторинг] -. обслуживает .-> PLATFORM
+    INFRA -. обслуживает .-> DATA
